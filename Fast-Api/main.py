@@ -33,6 +33,14 @@ class Patient(BaseModel):
         else:
             return 'Obese'
 
+class PatientUpdate(BaseModel):
+    name: Annotated[str | None, Field(default=None)]
+    city: Annotated[str | None, Field(default=None)]
+    age: Annotated[int | None, Field(default=None, gt=0)]
+    gender: Annotated[Literal['male', 'femal', 'others'] | None, Field(default=None)]
+    height: Annotated[float | None, Field(default=None, gt=0)]
+    weight: Annotated[float | None, Field(default=None, gt=0)]
+
 def load_data():
     with open('patients.json', 'r') as f:
         data = json.load(f)
@@ -89,3 +97,38 @@ def create_patient(patient: Patient):
     # save into the json file
     save_data(data)
     return JSONResponse(status_code=201, content={'message': 'Patient Created Successfully'})
+
+@app.put('/edit/{patient_id}')
+def update_patient(patient_id: str, patient_update: PatientUpdate):
+    
+    data = load_data()
+    
+    if patient_id not in data:
+        raise HTTPException(status_code=404, detail='Patient Not Found')
+    
+    existing_patient_info = data[patient_id]
+    updated_patient_info = patient_update.model_dump(exclude_unset=True)
+    for key, value in updated_patient_info.items():
+        existing_patient_info[key] = value
+    
+    # Now the issue is bmi and verdict
+    existing_patient_info['id'] = patient_id
+    patient_dynamic_obj = Patient(**existing_patient_info)
+    existing_patient_info = patient_dynamic_obj.model_dump(exclude='id') # pydantic object to dict
+        
+    #todo Add this Dict to data
+    data[patient_id] = existing_patient_info
+    
+    # save data
+    save_data(data)
+    
+    return JSONResponse(status_code=200, content={ 'message': 'Patient Updated' })
+
+@app.delete('/delete/{patient_id}')
+def delete_patient(patient_id: str):
+    data = load_data()
+    if patient_id not in data:
+        raise HTTPException(status_code=404, detail='Patient Does not exists')
+    del data[patient_id]
+    save_data(data)
+    return JSONResponse(status_code=200, content={ 'message': 'Patient deleted successfully' })

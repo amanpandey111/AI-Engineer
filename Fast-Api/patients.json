@@ -193,20 +193,10 @@
         "name": "Ishita Roy",
         "city": "Dehradun",
         "age": 26,
-        "gender": "Female",
-        "height": 1.66,
-        "weight": 55,
-        "bmi": 19.96,
-        "verdict": "Normal"
-    },
-    "P021": {
-        "name": "Rahul Gupta",
-        "city": "Haryana",
-        "age": 20,
-        "gender": "male",
-        "height": 4.0,
+        "gender": "female",
+        "height": 2.0,
         "weight": 80.0,
-        "bmi": 5.0,
-        "verdict": "Underweight"
+        "bmi": 20.0,
+        "verdict": "Normal"
     }
 }
