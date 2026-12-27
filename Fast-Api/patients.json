@@ -24,7 +24,7 @@
         "city": "Ahmedabad",
         "age": 45,
         "gender": "Male",
-        "height": 1.70,
+        "height": 1.7,
         "weight": 95,
         "bmi": 32.87,
         "verdict": "Obese"
@@ -34,7 +34,7 @@
         "city": "Hyderabad",
         "age": 25,
         "gender": "Female",
-        "height": 1.60,
+        "height": 1.6,
         "weight": 48,
         "bmi": 18.75,
         "verdict": "Normal"
@@ -44,7 +44,7 @@
         "city": "Jaipur",
         "age": 38,
         "gender": "Male",
-        "height": 1.80,
+        "height": 1.8,
         "weight": 105,
         "bmi": 32.41,
         "verdict": "Obese"
@@ -56,7 +56,7 @@
         "gender": "Female",
         "height": 1.65,
         "weight": 52,
-        "bmi": 19.10,
+        "bmi": 19.1,
         "verdict": "Normal"
     },
     "P007": {
@@ -166,7 +166,7 @@
         "gender": "Male",
         "height": 1.76,
         "weight": 92,
-        "bmi": 29.70,
+        "bmi": 29.7,
         "verdict": "Overweight"
     },
     "P018": {
@@ -174,9 +174,9 @@
         "city": "Kolkata",
         "age": 30,
         "gender": "Female",
-        "height": 1.70,
+        "height": 1.7,
         "weight": 50,
-        "bmi": 17.30,
+        "bmi": 17.3,
         "verdict": "Underweight"
     },
     "P019": {
@@ -198,5 +198,15 @@
         "weight": 55,
         "bmi": 19.96,
         "verdict": "Normal"
+    },
+    "P021": {
+        "name": "Rahul Gupta",
+        "city": "Haryana",
+        "age": 20,
+        "gender": "male",
+        "height": 4.0,
+        "weight": 80.0,
+        "bmi": 5.0,
+        "verdict": "Underweight"
     }
 }
